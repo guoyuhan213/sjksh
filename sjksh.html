@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拳脚与镜头：成龙电影数据可视化分析</title>
+    <style>
+        /* 全局黑金配色 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #e6c260;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        /* 主标题 */
+        .page-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px #ffb70070;
+        }
+        /* 选择区域容器 */
+        .select-box-wrap {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #141414;
+            border: 1px solid #d4af3760;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #b8860b30;
+        }
+        .label-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        /* 下拉选择框 */
+        #chartSelect {
+            width: 100%;
+            height: 48px;
+            background: #000;
+            color: #ffd700;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            padding: 0 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #chartSelect:focus {
+            outline: none;
+            box-shadow: 0 0 8px #ffd70080;
+        }
+        /* 弹窗遮罩层 */
+        .modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000dd;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        /* 弹窗主体 */
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+        }
+        /* 弹窗图片 */
+        .modal-img {
+            max-width: 100%;
+            max-height: 85vh;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+        }
+        /* 关闭按钮 */
+        .close-btn {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 36px;
+            height: 36px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .close-btn:hover {
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">拳脚与镜头：成龙电影数据可视化分析</h1>
+
+    <div class="select-box-wrap">
+        <label class="label-text">选择可视化图表查看：</label>
+        <select id="chartSelect">
+            <option value="">-- 请选择图表 --</option>
+            <option value="剪辑节奏.png">剪辑节奏</option>
+            <option value="合作星系.png">合作星系</option>
+            <option value="直方图.jpg">直方图</option>
+            <option value="立体星图.jpg">立体星图</option>
+            <option value="等高线图.jpg">等高线图</option>
+            <option value="词云图.png">词云图</option>
+            <option value="谱系树.jpg">谱系树</option>
+            <option value="足迹图.png">足迹图</option>
+            <option value="镜头语言.png">镜头语言</option>
+            <option value="音乐可视化.png">音乐可视化</option>
+            <option value="饼图.jpg">饼图</option>
+        </select>
+    </div>
+
+    <!-- 图片弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal-content">
+            <button class="close-btn" id="closeBtn">×</button>
+            <img src="" alt="图表预览" class="modal-img" id="previewImg">
+        </div>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const selectEl = document.getElementById('chartSelect');
+        const maskEl = document.getElementById('modalMask');
+        const imgEl = document.getElementById('previewImg');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // 切换选择触发弹窗
+        selectEl.addEventListener('change', function() {
+            const fileName = this.value;
+            if (!fileName) return;
+            // 赋值图片路径，图片和html放在同一个文件夹
+            imgEl.src = fileName;
+            maskEl.style.display = 'flex';
+        })
+
+        // 关闭弹窗
+        function closeModal() {
+            maskEl.style.display = 'none';
+            imgEl.src = '';
+            selectEl.value = '';
+        }
+        closeBtn.addEventListener('click', closeModal);
+        maskEl.addEventListener('click', function(e) {
+            // 点击遮罩空白处关闭
+            if (e.target === maskEl) closeModal();
+        })
+    </script>
+</body>
+</html>
